@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2 class="mb-3">{{ produit.nom }}</h2>
+
+    <p><strong> Prix :</strong> {{ produit.prix }} HTG</p>
+    <p><strong> Stock :</strong> {{ produit.quantite_stock }}</p>
+
+    <hr>
+
+    <h4>Description</h4>
+
+    <!--  Summernote rendu HTML -->
+    <div>
+        {{ produit.description|safe }}
+    </div>
+
+    <a href="{% url 'liste_produits' %}" class="btn btn-secondary mt-3">
+         Retour
+    </a>
+
+</div>
+
+{% endblock %}

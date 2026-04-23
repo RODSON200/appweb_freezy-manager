@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<h2> Ajouter un jus</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        {{ form.nom.label_tag }}
+        {{ form.nom|add_class:"form-control" }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.prix.label_tag }}
+        {{ form.prix|add_class:"form-control" }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.quantite_stock.label_tag }}
+        {{ form.quantite_stock|add_class:"form-control" }}
+    </div>
+
+    <!--  IMPORTANT  -->
+    <div class="mb-3">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+    </div>
+
+    <button class="btn btn-success">Enregistrer</button>
+</form>
+
+<!--  OBLIGATOIRE -->
+{{ form.media }}
+
+{% endblock %}

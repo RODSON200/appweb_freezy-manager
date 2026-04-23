@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2 class="mb-4"> Modifier le produit</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            {{ form.nom.label_tag }}
+            {{ form.nom|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.prix.label_tag }}
+            {{ form.prix|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.quantite_stock.label_tag }}
+            {{ form.quantite_stock|add_class:"form-control" }}
+        </div>
+
+        <!--  SUMMERNOTE -->
+        <div class="mb-3">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+        </div>
+
+        <button class="btn btn-warning"> Modifier</button>
+
+        <a href="{% url 'liste_produits' %}" class="btn btn-secondary">
+            ⬅ Retour
+        </a>
+
+    </form>
+
+</div>
+
+<!--  POUR SUMMERNOTE -->
+{{ form.media }}
+
+{% endblock %}

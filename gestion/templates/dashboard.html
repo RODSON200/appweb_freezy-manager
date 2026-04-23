@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4"> Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card text-center p-3 shadow">
+            <h4>Produits</h4>
+            <h2>{{ total_produits }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center p-3 shadow">
+            <h4>Ventes</h4>
+            <h2>{{ total_ventes }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center p-3 shadow">
+            <h4>Quantité vendue</h4>
+            <h2>{{ total_quantite }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4 class="mt-4">⚠️ Stock faible</h4>
+
+<ul>
+    {% for p in produits_stock_bas %}
+        <li>{{ p.nom }} ({{ p.quantite_stock }})</li>
+    {% empty %}
+        <li>Tout est OK 👍</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2 class="mb-4"> Ajouter une vente</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            {{ form.produit.label_tag }}
+            {{ form.produit|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.quantite.label_tag }}
+            {{ form.quantite|add_class:"form-control" }}
+        </div>
+
+        <button class="btn btn-success"> Enregistrer</button>
+
+        <a href="{% url 'liste_ventes' %}" class="btn btn-secondary">
+             Retour
+        </a>
+    </form>
+
+</div>
+
+{% endblock %}
